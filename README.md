@@ -28,6 +28,9 @@
 - **공유 코드**: `@mf/ui` 같은 공통 패키지는 워크스페이스로 빌드타임 공유합니다.
 - **장애 격리**: host 의 `RemoteSlot` 이 remote 마다 ErrorBoundary + Suspense 로 감싸,
   한 product 로딩 실패가 전체 shell 을 무너뜨리지 않습니다.
+- **다국어(i18n) 동기화**: 언어 상태를 `@mf/ui` 의 i18n 스토어(`globalThis` 싱글톤)에
+  두어, host 헤더의 언어 스위처가 바뀌면 런타임 경계 너머의 모든 remote 도 함께
+  다시 렌더됩니다. `useT(dict)` 로 각 앱이 자기 사전을 붙여 씁니다. (ko/en/ja)
 
 ## 아키텍처 (런타임 로딩 흐름)
 
